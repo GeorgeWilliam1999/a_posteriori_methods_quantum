@@ -19,8 +19,8 @@ Mirrors the Notion project hub (Notion is the source of truth). Update both toge
 | 1 | Classical backward-Euler P1 baseline + MMS validation | **DONE** | O(h) energy + O(Δt); tests green ✅ |
 | 2 | Residual indicators η_{S,K}, η_T (single algebra source) | scaffolded | reliability/efficiency band shown |
 | 3 | Adaptive loop (Dörfler/max marking, θ) | scaffolded | adaptive-vs-uniform log-log fig |
-| 4 | Quantum estimator layer (FABLE + Hadamard tests) | scaffolded | noiseless quantum η = classical η |
-| 5 | Sampling-cost characterisation (shot noise → η) | planned | ε⁻² cost plot + finding |
+| 4 | Quantum estimator layer (block-encoding + Hadamard tests) | **core DONE** | noiseless quantum form = classical (1e-16) ✅ |
+| 5 | Sampling-cost characterisation (shot noise → η) | **previewed** | ε⁻² shown; shot-vs-discretisation crossover ✅ |
 
 ## Phase-1 results (this milestone)
 
@@ -30,8 +30,20 @@ Mirrors the Notion project hub (Notion is the source of truth). Update both toge
 - Tests: 13 passed.
 
 Provenance: repo `a_posteriori_methods_quantum` @ `6664281` (initial Phase-1 commit) · script
-`scripts/run_baseline.py` / notebook `notebooks/phase1_lesson.ipynb` · figures
+`scripts/run_baseline.py` / notebook `notebooks/01_classical_heat_fem.ipynb` · figures
 `outputs/phase1_{spatial,temporal}_convergence.png`. Trust = Provisional (George sets Verified).
+
+## Quantum layer (Phases 4-5, core)
+
+`src/qafem/quantum/`: explicit Hermitian **block-encoding** (top-left block = B/α to 1e-16),
+**Hadamard-test** estimation of the indicator bilinear forms (`u^T B u`, cross, via `qiskit` 2.4.1),
+and an emulated ideal-QLSA solver that is a drop-in for the classical one. Three lesson notebooks:
+`01_classical` · `02_quantum` (mirror) · `03_classical_vs_quantum` (compare). Key empirical findings:
+noiseless quantum forms reproduce the classical ones exactly (1e-16); shot noise scales `ε⁻²`; and the
+**physical** indicator's sampling error is amplified by `‖u‖²α` (grows ~`h⁻²` on refinement), so it
+overtakes the O(h) discretisation error below a shot-budget-dependent crossover mesh — the honest cost
+finding. FABLE pip pkg won't build on qiskit 2.x → explicit dilation used (cleaner, exact). Tests: 23
+green; ruff+mypy clean. Trust = Provisional.
 
 ## Open questions for George
 

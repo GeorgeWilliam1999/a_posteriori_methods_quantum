@@ -18,12 +18,14 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Quantum layer (Phase 4+). Kept optional so the classical baseline installs cleanly.
+# Quantum layer (Phases 4-5). Kept optional so the classical baseline installs cleanly.
+# NB: the FABLE pip package does not build against qiskit 2.x; we use an explicit Hermitian
+# block-encoding dilation instead (exact, and clearer at small scale) -- see qafem/quantum/encoding.py.
 quantum = [
-    "qiskit>=1.0",
-    # "fable",            # block-encoding helper (added in Phase 4 once pinned)
-    # "vqls-prototype",   # VQLS solver (added in Phase 4 once pinned)
+    "qiskit==2.4.1",
+    # "vqls-prototype",   # variational QLSP solver (alternative to the emulated QLSA; Phase 4 stretch)
 ]
+notebooks = ["nbformat>=5", "nbconvert>=7", "ipykernel>=6", "jupytext>=1.16"]
 dev = ["pytest>=8", "mypy>=1.8", "ruff>=0.5"]
 
 [tool.setuptools.packages.find]

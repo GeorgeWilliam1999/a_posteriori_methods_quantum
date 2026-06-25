@@ -9,12 +9,21 @@ the FEM solution state produced by a quantum linear-system solver.
 > **Status: Phase 1 complete** — runnable, validated classical baseline. Phases 2–5 are scaffolded
 > (see [`docs/PLAN.md`](docs/PLAN.md)).
 
-## Start here — the lesson notebook
+## Start here — the lesson notebooks
 
-[`notebooks/phase1_lesson.ipynb`](notebooks/phase1_lesson.ipynb) is a self-contained, end-to-end
-lesson: it derives the maths (manufactured solution → weak form → backward Euler → assembly →
-convergence), runs the actual `qafem` code, and renders the figures inline — finishing with a preview
-of the a posteriori estimators and their quantum reformulation. Read it top to bottom.
+A three-part, self-contained lesson (maths derived inline, real `qafem` code, figures rendered):
+
+1. [`notebooks/01_classical_heat_fem.ipynb`](notebooks/01_classical_heat_fem.ipynb) — **the classical
+   method in depth**: manufactured solution → weak form → backward Euler → conditioning
+   `κ(A)~Δt/h²` → assembly + local matrices → the a posteriori **bilinear forms** → `O(h)`/`O(Δt)`
+   convergence.
+2. [`notebooks/02_quantum_heat_fem.ipynb`](notebooks/02_quantum_heat_fem.ipynb) — **the quantum
+   version** mirroring it: amplitude-encoded solution state, **block-encoded** operators,
+   **Hadamard-test** estimation of the same forms (noiseless = classical, exactly), and the shot-noise
+   `ε⁻²` scaling.
+3. [`notebooks/03_classical_vs_quantum.ipynb`](notebooks/03_classical_vs_quantum.ipynb) — **compare &
+   contrast**, mathematically (complexity table, where quantum can win) and empirically (noiseless
+   overlay; the shot-noise-vs-discretisation crossover — the honest finding).
 
 ## What's here now (Phase 1)
 
@@ -46,6 +55,8 @@ src/qafem/
   viz/                  log-log convergence plots
   estimators/           η_{S,K}, η_T + single algebra source  (Phase 2, scaffolded)
   adaptivity/           Dörfler/maximum marking + adaptive loop (Phase 3, scaffolded)
+  quantum/              block-encoding, Hadamard-test estimation, emulated QLSA (Phases 4-5)
+notebooks/              01 classical · 02 quantum · 03 compare (end-to-end lessons)
 scripts/run_baseline.py Phase-1 driver: rates + figures
 tests/                  problem consistency, assembly, convergence rates
 docs/PLAN.md, math.md   the plan (incl. Maxwell-vs-parabolic deltas) and the mathematics

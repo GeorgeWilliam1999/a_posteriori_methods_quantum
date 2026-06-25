@@ -45,6 +45,11 @@ overtakes the O(h) discretisation error below a shot-budget-dependent crossover 
 finding. FABLE pip pkg won't build on qiskit 2.x → explicit dilation used (cleaner, exact). Tests: 23
 green; ruff+mypy clean. Trust = Provisional.
 
+**Max system size** (`scripts/quantum_scaling.py`, 28-core/250 GB; total qubits = ⌈log₂N⌉+2):
+real qiskit **circuit ≤ 7 qubits** (N=25; gate-synthesis wall); exact dense **block-encoding ≤ 15**
+(N=4225, 41 s; eigh/dense-U wall); **sampling emulation ≤ 19+** (N=66049, 22 s; bounded by the
+classical FEM solve). Write-up: `docs/writeup_quantum_estimator.md` (+ fig `docs/figs/quantum_scaling.png`).
+
 ## Open questions for George
 
 1. **FEM backend**: scikit-fem (recommended, PLAN §0) vs DOLFINx — confirm before Phase 2.

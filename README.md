@@ -57,7 +57,9 @@ src/qafem/
   adaptivity/           Dörfler/maximum marking + adaptive loop (Phase 3, scaffolded)
   quantum/              block-encoding, Hadamard-test estimation, emulated QLSA (Phases 4-5)
 notebooks/              01 classical · 02 quantum · 03 compare (end-to-end lessons)
-scripts/run_baseline.py Phase-1 driver: rates + figures
+scripts/run_baseline.py     Phase-1 driver: rates + figures
+scripts/quantum_scaling.py  benchmark: max testable system size per evaluation route
+docs/writeup_quantum_estimator.md  initial write-up (quantum estimator + scaling limits)
 tests/                  problem consistency, assembly, convergence rates
 docs/PLAN.md, math.md   the plan (incl. Maxwell-vs-parabolic deltas) and the mathematics
 ```

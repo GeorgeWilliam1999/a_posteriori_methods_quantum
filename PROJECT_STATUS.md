@@ -29,8 +29,9 @@ Mirrors the Notion project hub (Notion is the source of truth). Update both toge
 - Local element matrices reproduce global assembly to 1e-12 (Phase-4 prerequisite). ✅
 - Tests: 13 passed.
 
-Provenance: repo `a_posteriori_methods_quantum` · script `scripts/run_baseline.py` · figures
-`outputs/phase1_{spatial,temporal}_convergence.png`. Commit hash to be recorded on first commit.
+Provenance: repo `a_posteriori_methods_quantum` @ `6664281` (initial Phase-1 commit) · script
+`scripts/run_baseline.py` / notebook `notebooks/phase1_lesson.ipynb` · figures
+`outputs/phase1_{spatial,temporal}_convergence.png`. Trust = Provisional (George sets Verified).
 
 ## Open questions for George
 

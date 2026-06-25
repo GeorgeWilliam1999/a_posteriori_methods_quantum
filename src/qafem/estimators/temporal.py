@@ -1,13 +1,26 @@
-"""Temporal indicator η_T (Phase 2).
+"""Temporal a posteriori indicator (backward Euler).
 
-    η²_{T,n} ∝ Δtₙ ‖∇(uⁿ−uⁿ⁻¹)‖²_{L²(Ω)} = Δtₙ (uⁿ−uⁿ⁻¹)ᵀ K (uⁿ−uⁿ⁻¹)
+    eta_{T,n}^2 = Dt_n || grad(u_h^n - u_h^{n-1}) ||_{L2(Omega)}^2
+                = Dt_n (u^n - u^{n-1})^T K (u^n - u^{n-1})
 
-i.e. the same three quadratic forms (same-state ×2 and cross-state) as the spatial indicator, with
-B = K.  See ``docs/math.md`` §4-5.  Phase 2.
+This is the energy of the time increment: it measures how much the solution moved this step, which is
+the error the implicit time discretisation commits.  Globally eta_T^2 = sum_n eta_{T,n}^2.
+
+Like the spatial indicator it is purely a posteriori (computed from u_h and K only).  It is a sum of
+the same quadratic forms (same-state x2 and cross-state) with B = K, so the quantum reformulation is
+the one in ``qafem.estimators.forms`` with the global stiffness.  See ``docs/math.md`` Sec.4-5.
 """
 
 from __future__ import annotations
 
+import numpy as np
+import scipy.sparse as sp
+from numpy.typing import NDArray
 
-def estimate_temporal(*args: object, **kwargs: object) -> object:
-    raise NotImplementedError("Temporal indicator η_T is implemented in Phase 2 (see docstring).")
+FloatArray = NDArray[np.floating]
+
+
+def temporal_indicator_sq(u_n: FloatArray, u_prev: FloatArray, dt: float, K: sp.spmatrix) -> float:
+    """``eta_{T,n}^2 = Dt (u^n - u^{n-1})^T K (u^n - u^{n-1})``."""
+    d = u_n - u_prev
+    return float(dt * (d @ (K @ d)))

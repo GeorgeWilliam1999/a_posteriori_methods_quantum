@@ -114,8 +114,13 @@ The decisive open question this codebase is built to probe: can the **MARK** ste
 *coherently* — amplitude amplification over high-$\eta_K$ elements, or estimating aggregate
 functionals — so we never read all $N$ indicators? Concrete next steps:
 
-1. **Phase 2:** assemble the full $\eta_{S,K}$, $\eta_T$ from the shared forms and evaluate them
-   (classically and via the block-encoded estimator) rather than the representative $u^\top K u$.
+1. ~~**Phase 2:** assemble the full $\eta_{S,K}$, $\eta_T$ and evaluate them rather than the
+   representative $u^\top K u$.~~ **DONE** (notebook 04): the residual indicators are reliable and
+   efficient (effectivity index $5.73\pm0.08$, stable under refinement), the real $\eta_S^2$ evaluated
+   through block-encoded Hadamard tests equals the classical value to $3\times10^{-15}$, and the
+   local-$\eta_K$/marking version of §4.3 is confirmed (shot noise scrambles the Dörfler ranking;
+   $\sim10^{12}$ shots needed to mark correctly at $N=1089$). *So yes — the quantum estimator is
+   genuinely a posteriori, on the real indicator, not a proxy.*
 2. **Coherent marking:** prototype amplitude amplification on the indicator register.
 3. **Real solve:** swap the emulated QLSA for VQLS (small systems) and a QSVT/LCU inversion to expose
    the $\kappa(A)\sim\Delta t/h^2$ dependence.

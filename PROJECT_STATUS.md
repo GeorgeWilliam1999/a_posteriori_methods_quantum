@@ -17,7 +17,7 @@ Mirrors the Notion project hub (Notion is the source of truth). Update both toge
 | Phase | Description | State | Exit criterion |
 |---|---|---|---|
 | 1 | Classical backward-Euler P1 baseline + MMS validation | **DONE** | O(h) energy + O(Δt); tests green ✅ |
-| 2 | Residual indicators η_{S,K}, η_T (single algebra source) | scaffolded | reliability/efficiency band shown |
+| 2 | Residual indicators η_{S,K}, η_T (single algebra source) | **DONE** | effectivity 5.7±0.1 stable; quantum η_S = classical (3e-15) ✅ |
 | 3 | Adaptive loop (Dörfler/max marking, θ) | scaffolded | adaptive-vs-uniform log-log fig |
 | 4 | Quantum estimator layer (block-encoding + Hadamard tests) | **core DONE** | noiseless quantum form = classical (1e-16) ✅ |
 | 5 | Sampling-cost characterisation (shot noise → η) | **previewed** | ε⁻² shown; shot-vs-discretisation crossover ✅ |
@@ -49,6 +49,19 @@ green; ruff+mypy clean. Trust = Provisional.
 real qiskit **circuit ≤ 7 qubits** (N=25; gate-synthesis wall); exact dense **block-encoding ≤ 15**
 (N=4225, 41 s; eigh/dense-U wall); **sampling emulation ≤ 19+** (N=66049, 22 s; bounded by the
 classical FEM solve). Write-up: `docs/writeup_quantum_estimator.md` (+ fig `docs/figs/quantum_scaling.png`).
+
+## Phase 2 (residual indicators) — done
+
+`src/qafem/estimators/`: spatial η_{S,K} (data residual + normal-flux jump, direct quadrature + facet
+connectivity) and temporal η_T, genuinely a posteriori (computed from u_h + f only). **Reliability /
+efficiency:** effectivity index η/‖u−u_h‖_E = **5.73 ± 0.08**, bounded and stable over h: 0.35→0.022
+(notebook 04 §B). **Form expansion** (η_S² as global bilinear/linear/constant forms via the jump
+matrix J and G_jump=JᵀD_{h}J) cross-checked == direct per-element sum. **Genuine quantum check:** the
+*real* residual η_S² evaluated through block-encoded Hadamard tests = classical to **3e-15** (replaces
+the energy-form proxy of notebooks 02/03). Added `quantum_linear` (overlap form). Marking finding
+(04 §E): shot noise on the *local* η_{S,K} scrambles the Dörfler ranking — ~1e12 shots needed to mark
+correctly at N=1089, vs the far more robust global η_S. Notebook `04_a_posteriori_indicators.ipynb`.
+Tests: 30 green; ruff+mypy clean. Trust = Provisional. Phase 3 (adaptive loop) is the natural next step.
 
 ## Open questions for George
 

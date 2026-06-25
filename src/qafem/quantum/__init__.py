@@ -23,6 +23,7 @@ from qafem.quantum.encoding import (
 )
 from qafem.quantum.estimation import (
     quantum_cross,
+    quantum_linear,
     quantum_quadratic,
     sampled_quadratic,
 )
@@ -34,6 +35,7 @@ __all__ = [
     "amplitude_encode",
     "num_state_qubits",
     "quantum_cross",
+    "quantum_linear",
     "quantum_quadratic",
     "sampled_quadratic",
 ]

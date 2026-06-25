@@ -141,6 +141,32 @@ def sampled_quadratic(
                     shots=shots)
 
 
+def quantum_linear(
+    F: NDArray[np.floating], u: NDArray[np.floating], *,
+    shots: int | None = None, seed: int | None = None,
+) -> Estimate:
+    """Estimate the linear form ``F . u`` as an overlap ``||F|| ||u|| <psi_F|psi_u>``.
+
+    Noiseless: exact.  With ``shots``: the overlap (swap/Hadamard) test reads the control ``0`` with
+    probability ``(1 + z)/2``, ``z = F.u / (||F|| ||u||)``; we draw from that exact distribution
+    (statistically identical to the circuit, no synthesis).  Used for the load-vector term
+    ``F_K . w`` of the residual indicator.
+    """
+    nF = float(np.linalg.norm(F))
+    nu = float(np.linalg.norm(u))
+    val = float(F @ u)
+    if nF == 0.0 or nu == 0.0:
+        return Estimate(value=0.0, stderr=0.0, shots=shots)
+    if shots is None:
+        return Estimate(value=val, stderr=0.0, shots=None)
+    z = val / (nF * nu)
+    n0 = int(np.random.default_rng(seed).binomial(shots, 0.5 * (1.0 + z)))
+    z_hat = (2 * n0 - shots) / shots
+    scale = nF * nu
+    return Estimate(value=scale * z_hat, stderr=scale * np.sqrt(max(0.0, 1 - z_hat**2) / shots),
+                    shots=shots)
+
+
 # --- shot-based Hadamard-test circuits (real qiskit; small systems) -------------------
 def _counts_to_z(counts: dict[str, int], shots: int) -> tuple[float, float]:
     n0 = counts.get("0", 0)

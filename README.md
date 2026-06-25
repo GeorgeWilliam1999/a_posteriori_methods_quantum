@@ -24,6 +24,10 @@ A three-part, self-contained lesson (maths derived inline, real `qafem` code, fi
 3. [`notebooks/03_classical_vs_quantum.ipynb`](notebooks/03_classical_vs_quantum.ipynb) — **compare &
    contrast**, mathematically (complexity table, where quantum can win) and empirically (noiseless
    overlay; the shot-noise-vs-discretisation crossover — the honest finding).
+4. [`notebooks/04_a_posteriori_indicators.ipynb`](notebooks/04_a_posteriori_indicators.ipynb) — **the
+   real residual indicators** η_{S,K}, η_T (Phase 2): reliability/efficiency (effectivity ≈ 5.7,
+   stable), the form expansion, the genuine **quantum** evaluation of the real indicator (= classical
+   to 3e-15), and how shot noise scrambles Dörfler marking.
 
 ## What's here now (Phase 1)
 
@@ -53,7 +57,7 @@ src/qafem/
   norms.py              L²/H¹ and L²(0,T;H¹) energy-norm error machinery
   studies.py            spatial + temporal convergence studies (shared by driver & tests)
   viz/                  log-log convergence plots
-  estimators/           η_{S,K}, η_T + single algebra source  (Phase 2, scaffolded)
+  estimators/           η_{S,K}, η_T residual indicators + form expansion + effectivity (Phase 2 ✓)
   adaptivity/           Dörfler/maximum marking + adaptive loop (Phase 3, scaffolded)
   quantum/              block-encoding, Hadamard-test estimation, emulated QLSA (Phases 4-5)
 notebooks/              01 classical · 02 quantum · 03 compare (end-to-end lessons)

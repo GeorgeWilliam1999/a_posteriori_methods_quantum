@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qafem"
+version = "0.1.0"
+description = "Adaptive quantum FEM with a posteriori error estimation for the 2D heat equation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "George Scriven" }]
+dependencies = [
+    "numpy>=2,<3",
+    "scipy>=1.13",
+    "scikit-fem>=10",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+# Quantum layer (Phase 4+). Kept optional so the classical baseline installs cleanly.
+quantum = [
+    "qiskit>=1.0",
+    # "fable",            # block-encoding helper (added in Phase 4 once pinned)
+    # "vqls-prototype",   # VQLS solver (added in Phase 4 once pinned)
+]
+dev = ["pytest>=8", "mypy>=1.8", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "slow: convergence-study tests that solve several meshes (deselect with -m 'not slow')",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+packages = ["qafem"]

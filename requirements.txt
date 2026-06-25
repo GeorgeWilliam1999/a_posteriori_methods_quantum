@@ -1,0 +1,10 @@
+# Exact pins for the classical baseline (Phases 1-3), verified installed in conda env `qafem`
+# (python 3.12). numpy/scipy/matplotlib come from conda-forge; the rest via pip.
+# Quantum deps (qiskit/fable/vqls-prototype) are added in Phase 4.
+numpy==2.5.0
+scipy==1.18.0
+matplotlib==3.11.0
+scikit-fem==12.0.2
+pytest==9.1.1
+mypy==2.1.0
+ruff==0.15.19

@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Outputs (figures/data are reproducible; keep them out of git)
+outputs/
+*.png
+*.pdf
+!docs/**/*.png
+
+# Env
+.venv/
